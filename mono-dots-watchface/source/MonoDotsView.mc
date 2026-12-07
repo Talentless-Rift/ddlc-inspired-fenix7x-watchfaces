@@ -7,12 +7,11 @@ using Toybox.System;
 using Toybox.Timer;
 using Toybox.WatchUi;
 
-class PinkDotsView extends WatchUi.WatchFace {
-    private var PAPER = Graphics.COLOR_BLACK;
-    private var INK = Graphics.COLOR_WHITE;
-    private var ROSE = Graphics.COLOR_WHITE;
-    private var PINK = Graphics.COLOR_WHITE;
-    private var awake = false;
+class MonoDotsView extends WatchUi.WatchFace {
+    private const PAPER = Graphics.COLOR_BLACK;
+    private const INK = Graphics.COLOR_WHITE;
+    private const ROSE = Graphics.COLOR_WHITE;
+    private const PINK = Graphics.COLOR_WHITE;
     private var driftTimer;
     private var wakeAt = 0;
     private var startPhase = 0;
@@ -24,16 +23,7 @@ class PinkDotsView extends WatchUi.WatchFace {
         driftTimer = new Timer.Timer();
     }
 
-    function setAwake(value) {
-        awake = value;
-        PAPER = awake ? 0xFFF4F6 : Graphics.COLOR_BLACK;
-        INK = awake ? 0x80163F : Graphics.COLOR_WHITE;
-        ROSE = awake ? 0xB5427A : Graphics.COLOR_WHITE;
-        PINK = awake ? 0xF8BDDA : Graphics.COLOR_WHITE;
-    }
-
     function onExitSleep() {
-        setAwake(true);
         driftTimer.stop();
         wakeAt = System.getTimer();
         startPhase = phase;
@@ -60,13 +50,10 @@ class PinkDotsView extends WatchUi.WatchFace {
 
     function onEnterSleep() {
         driftTimer.stop();
-        setAwake(false);
-        WatchUi.requestUpdate();
     }
 
     function onHide() {
         driftTimer.stop();
-        setAwake(false);
     }
 
     function onUpdate(dc) {
@@ -84,15 +71,9 @@ class PinkDotsView extends WatchUi.WatchFace {
             }
         }
         dc.setColor(ROSE, Graphics.COLOR_TRANSPARENT);
-        if (awake) {
-            dc.drawCircle(140, 140, 135);
-            dc.setColor(PINK, Graphics.COLOR_TRANSPARENT);
-            dc.fillRoundedRectangle(20, 89, 240, 109, 41);
-        } else {
-            dc.drawCircle(140, 140, 132);
-            dc.drawCircle(140, 140, 137);
-            dc.drawCircle(140, 140, 138);
-        }
+        dc.drawCircle(140, 140, 132);
+        dc.drawCircle(140, 140, 137);
+        dc.drawCircle(140, 140, 138);
         dc.setColor(ROSE, Graphics.COLOR_TRANSPARENT);
         dc.fillRoundedRectangle(20, 86, 240, 109, 41);
         dc.setColor(PAPER, Graphics.COLOR_TRANSPARENT);

@@ -1,0 +1,12 @@
+# Signing keys must never be committed
+*.der
+*.key
+
+# Local build output (release builds in builds/ are tracked on purpose)
+*/bin/
+*.prg
+!builds/*.prg
+
+# Local-only state
+local/
+*.log

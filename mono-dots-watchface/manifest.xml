@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
-    <iq:application id="962f88486dd74bec8d84e40d869c0f58" type="watchface" name="@Strings.AppName" entry="PinkDotsApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0">
+    <iq:application id="962f88486dd74bec8d84e40d869c0f58" type="watchface" name="@Strings.AppName" entry="MonoDotsApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0">
         <iq:products>
             <iq:product id="fenix7x" />
         </iq:products>
